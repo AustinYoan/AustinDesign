@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鈑金開口總是從角落裂開：圓角半徑與應力集中 | 是睿科技</title>
+    <meta name="description" content="鈑金件與支架開口角落的應力集中，以自建 2D 有限元素模型比較不同角落半徑的應力集中係數，並與應力集中公式對照。">
+    <meta property="og:title" content="鈑金開口總是從角落裂開：圓角半徑與應力集中 | 是睿科技">
+    <meta property="og:description" content="鈑金件與支架開口角落的應力集中，以自建 2D 有限元素模型比較不同角落半徑的應力集中係數，並與應力集中公式對照。">
+    <meta property="og:url" content="https://austindesign.tw/note_opening_corner_radius.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://austindesign.tw/assets/notes/opening-corner-radius.jpg">
+    <link rel="canonical" href="https://austindesign.tw/note_opening_corner_radius.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+    <script src="site.js" defer></script>
+    <script>
+        // Hold the hero animation until the Chinese font has loaded (1 s at most)
+        (function (root) {
+            var done = function () { root.classList.remove('fonts-loading'); };
+            root.classList.add('fonts-loading');
+            if (document.fonts && document.fonts.load) {
+                Promise.all([
+                    document.fonts.load('900 1em "Noto Sans TC"', '工程'),
+                    document.fonts.load('400 1em "Noto Sans TC"', '工程')
+                ]).then(done, done);
+            } else {
+                done();
+            }
+            setTimeout(done, 1000);
+        })(document.documentElement);
+    </script>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZGMELF4GDL"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-ZGMELF4GDL');
+    </script>
+</head>
+
+<body class="lang-en chinese-mode">
+    <header class="site-header">
+        <a href="index.html" class="site-brand">是睿科技 <small>SOLVERIGHT</small></a>
+        <nav class="site-links">
+            <a href="services.html" class="hide-mobile"><span class="en">Plans</span><span class="zh">合作方式</span></a>
+            <a href="projects.html" class="hide-mobile"><span class="en">Projects</span><span class="zh">作品</span></a>
+            <a href="product.html" class="hide-mobile"><span class="en">Product Dev</span><span class="zh">產品開發</span></a>
+            <a href="contact.html" class="nav-cta"><span class="en">Contact</span><span class="zh">聯絡</span></a>
+            <button id="lang-toggle-btn" class="lang-btn">English</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+        <section class="page-hero note-hero">
+            <div class="wrap fade-in-up">
+                <div class="sec-label"><span class="en">FIELD NOTES · FEA</span><span class="zh">技術筆記・FEA</span></div>
+                <h1><span class="en">Why sheet metal cracks at cutout corners: corner radius and stress concentration</span><span class="zh">鈑金開口總是從角落裂開：圓角半徑與應力集中</span></h1>
+                <p class="lead"><span class="en">For the same cutout, changing the corner radius from R0.5 to R5 cuts the peak stress by more than half.</span><span class="zh">同一個開口，角落半徑從 R0.5 改為 R5，峰值應力降低一半以上。</span></p>
+                <div class="note-meta"><span class="en">Dec 2026</span><span class="zh">2026.12</span><span class="note-dot">·</span><span class="en">Solveright engineering team</span><span class="zh">是睿科技 工程團隊</span></div>
+            </div>
+        </section>
+
+        <!-- Article -->
+        <section class="band band-white">
+            <div class="wrap">
+                <article class="note-body">
+                    <h2><span class="en">The problem</span><span class="zh">現場常見的狀況</span></h2>
+                    <p><span class="en">Cracks in sheet metal parts and brackets often start at the corners of a cutout. A sharp corner concentrates stress in a very small area, and under repeated loading that is where fatigue cracks appear first.</span><span class="zh">鈑金件、支架的裂縫常從開口角落開始。尖角讓應力集中在很小的區域，在反覆負載下，疲勞裂紋最先從這裡出現。</span></p>
+                    <h2><span class="en">Simplified model comparison</span><span class="zh">簡化模型比較</span></h2>
+                    <p><span class="en">In-house 2D plane-stress finite element model (quadratic triangles): a 60 × 30 mm cutout in a large plate under uniaxial tension, with only the corner radius changed. Kt is the peak von Mises stress at the cutout edge divided by the remote tensile stress.</span><span class="zh">自建 2D 平面應力有限元素模型（二次三角元素）：大板中央一個 60 × 30 mm 開口，單軸受拉，只改角落半徑。應力集中係數 Kt = 開口邊緣最大 von Mises 應力 ÷ 遠端拉應力。</span></p>
+                    <figure class="note-figure">
+                        <img src="assets/notes/opening-corner-radius.jpg" alt="開口近尖角 R0.5 與圓角 R5 的 2D 應力分布對比" width="1300" height="1020" loading="lazy">
+                        <figcaption><span class="en">von Mises stress normalised by nominal tensile stress. Simplified 2D plane-stress model (in-house FEM), for illustration of the trend.</span><span class="zh">色階為 von Mises 應力 ÷ 名義拉應力。2D 平面應力簡化模型（自建 FEM），用於說明趨勢。</span></figcaption>
+                    </figure>
+                    <div class="note-table-wrap">
+                        <table class="note-table">
+                            <thead><tr><th><span class="en">Corner radius</span><span class="zh">角落半徑</span></th><th><span class="en">R0.5</span><span class="zh">R0.5</span></th><th><span class="en">R1</span><span class="zh">R1</span></th><th><span class="en">R2</span><span class="zh">R2</span></th><th><span class="en">R3</span><span class="zh">R3</span></th><th><span class="en">R5</span><span class="zh">R5</span></th><th><span class="en">R7.5</span><span class="zh">R7.5</span></th></tr></thead>
+                            <tbody>
+                            <tr><th scope="row"><span class="en">Kt</span><span class="zh">Kt</span></th><td><span class="en">9.4</span><span class="zh">9.4</span></td><td><span class="en">7.3</span><span class="zh">7.3</span></td><td><span class="en">5.7</span><span class="zh">5.7</span></td><td><span class="en">5.0</span><span class="zh">5.0</span></td><td><span class="en">4.3</span><span class="zh">4.3</span></td><td><span class="en">3.9</span><span class="zh">3.9</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h2><span class="en">What the literature says</span><span class="zh">文獻怎麼說</span></h2>
+                    <p><span class="en">The classic stress concentration formula for a rounded rectangular hole in tension (Pilkey, 2005) shows the same trend: the smaller the corner radius, the higher the concentration.</span><span class="zh">應力集中手冊中圓角矩形開口受拉的公式（Pilkey, 2005）呈現相同趨勢：圓角越小，應力集中越高。</span></p>
+                    <p><span class="en">Model check: a circular hole gives Kt = 3.005 (theory 3.0). Against the formula, R3 is −0.8%, R5 0.0% and R7.5 +1.1%; refining the mesh changes the R0.5 result by about ±1%.</span><span class="zh">模型驗證：圓孔 Kt = 3.005（理論值 3.0）；與該公式比較，R3 差 −0.8%、R5 差 0.0%、R7.5 差 +1.1%；R0.5 網格加密後結果變化約 ±1%。</span></p>
+                    <h2><span class="en">Design takeaways</span><span class="zh">設計建議</span></h2>
+                    <p><span class="en">A larger corner radius usually means changing one dimension on the drawing, yet the corner stress differs by a factor of two.</span><span class="zh">加大圓角通常只是改圖面上的一個尺寸，角落應力卻差了一倍。</span></p>
+                    <p><span class="en">Specify a minimum corner radius for laser-cut and punched openings, and check cutout corners first on parts that see repeated loads.</span><span class="zh">雷射切割與沖壓開口在圖面標註最小圓角；承受反覆負載的零件，優先檢查開口角落。</span></p>
+                    <div class="note-box">
+                        <h3><span class="en">Model conditions and limits</span><span class="zh">模型條件與限制</span></h3>
+                        <ul>
+                            <li><span class="en">Linear elastic, plane stress, static uniaxial tension; fatigue, residual stress, cut-edge quality and bending are not included.</span><span class="zh">線彈性、平面應力、單軸靜拉；未計入疲勞、殘留應力、切割邊緣品質與折彎效應。</span></li>
+                            <li><span class="en">A true zero-radius corner is a singularity whose peak grows without limit as the mesh is refined, so R0.5 represents a near-sharp corner.</span><span class="zh">真正 0 半徑的尖角為奇異點，峰值隨網格加密無限增大，因此以 R0.5 代表近尖角。</span></li>
+                            <li><span class="en">Quarter-symmetry model, plate 1200 × 1200 mm to approximate an infinite plate.</span><span class="zh">1/4 對稱模型，板尺寸 1200 × 1200 mm，近似無限大板。</span></li>
+                        </ul>
+                    </div>
+                    <div class="note-refs">
+                        <h3><span class="en">References</span><span class="zh">參考文獻</span></h3>
+                        <ol>
+                            <li>Pilkey, W. D. (2005). <em>Formulas for Stress, Strain, and Structural Matrices</em>, 2nd ed. John Wiley &amp; Sons. (Stress concentration factor for a rounded rectangular hole in tension.)</li>
+                        </ol>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="band">
+            <div class="wrap">
+                <div class="cta-card note-cta">
+                    <h2><span class="en">Seeing the same thing on your equipment?</span><span class="zh">你的設備有類似狀況？</span></h2>
+                    <p><span class="en">Send us the drawings or site photos. We'll tell you whether a simulation is worth it and what it would cost. The assessment is free.</span><span class="zh">提供圖面或現場照片，我們先判斷值不值得做模擬、需要多少成本，評估免費。</span></p>
+                    <a href="contact.html" class="btn-white"><span class="en">Free Needs Assessment →</span><span class="zh">免費需求評估 →</span></a>
+                </div>
+                <div class="sec-head note-more-head">
+                    <div class="sec-label"><span class="en">MORE NOTES</span><span class="zh">更多技術筆記</span></div>
+                </div>
+                <div class="cases">
+                    <a href="note_elbow_turning_vanes.html" class="case">
+                        <span class="case-media"><img src="assets/notes/elbow-turning-vanes-card.jpg" alt="直角彎頭與加裝 6 片導流葉片的 2D 流場速度分布對比" loading="lazy"></span>
+                        <div class="case-body">
+                            <div class="case-tags"><span class="case-tag"><span class="en">CFD</span><span class="zh">CFD</span></span><span class="case-tag"><span class="en">Ductwork</span><span class="zh">風管設計</span></span><span class="case-tag"><span class="en">SCR</span><span class="zh">SCR 脫硝</span></span></div>
+                            <h3><span class="en">The elbow before your catalyst, filter or fan: what turning vanes do</span><span class="zh">觸媒、濾袋、風機前的直角彎頭：導流葉片的效果</span></h3>
+                            <p><span class="en">Uneven flow often starts at the upstream elbow. Six turning vanes cut the peak velocity and the backflow zone.</span><span class="zh">設備偏流常源自上游彎頭。加 6 片導流葉片，峰值風速與回流區都縮小。</span></p>
+                            <span class="text-link"><span class="en">Read note →</span><span class="zh">閱讀筆記 →</span></span>
+                        </div>
+                    </a>
+                    <a href="note_diffuser_angle.html" class="case">
+                        <span class="case-media"><img src="assets/notes/diffuser-angle-card.jpg" alt="半角 25° 與 6° 擴散段的 2D 流場速度分布對比" loading="lazy"></span>
+                        <div class="case-body">
+                            <div class="case-tags"><span class="case-tag"><span class="en">CFD</span><span class="zh">CFD</span></span><span class="case-tag"><span class="en">Fans</span><span class="zh">風機</span></span><span class="case-tag"><span class="en">Ductwork</span><span class="zh">風管設計</span></span></div>
+                            <h3><span class="en">What happens when a fan outlet diffuser is too short</span><span class="zh">風機出口的擴散段做短了，會發生什麼事</span></h3>
+                            <p><span class="en">At a 25° half-angle the flow leaves the wall and jets into the next unit. At 6° it arrives without backflow.</span><span class="zh">半角 25° 時氣流脫離壁面、噴流衝進下游設備；改為 6° 後，到設備入口已無回流。</span></p>
+                            <span class="text-link"><span class="en">Read note →</span><span class="zh">閱讀筆記 →</span></span>
+                        </div>
+                    </a>
+                    <a href="note_bracket_resonance.html" class="case">
+                        <span class="case-media"><img src="assets/notes/bracket-resonance-card.jpg" alt="3 mm 與 4 mm 懸臂支架的振幅放大倍率頻率響應對比" loading="lazy"></span>
+                        <div class="case-body">
+                            <div class="case-tags"><span class="case-tag"><span class="en">Vibration</span><span class="zh">振動分析</span></span><span class="case-tag"><span class="en">Resonance</span><span class="zh">共振</span></span><span class="case-tag"><span class="en">Brackets</span><span class="zh">支架設計</span></span></div>
+                            <h3><span class="en">A bracket that shakes and keeps loosening its bolts: check the natural frequency</span><span class="zh">設備一開機支架就抖、螺絲一直鬆：先查固有頻率</span></h3>
+                            <p><span class="en">A 3 mm bracket sits 4% from motor speed and amplifies vibration about 10×. One more millimetre moves it 46% away.</span><span class="zh">3 mm 支架固有頻率離馬達轉速只差 4%，振幅放大約 10 倍；加厚 1 mm 後避開 46%。</span></p>
+                            <span class="text-link"><span class="en">Read note →</span><span class="zh">閱讀筆記 →</span></span>
+                        </div>
+                    </a>
+                </div>
+                <div class="more-row"><a href="blog.html" class="text-link"><span class="en">All field notes →</span><span class="zh">全部技術筆記 →</span></a></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">是睿科技<small>SOLVERIGHT</small></div>
+                    <p>
+                        <span class="en">Solveright Inc. Remote outsourced engineers for mechanical design, simulation and controls. Based in Taipei, serving all of Taiwan.</span>
+                        <span class="zh">是睿科技股份有限公司。遠端外包工程團隊：機構設計、分析模擬、電控韌體。台北，遠端服務全台。</span>
+                    </p>
+                </div>
+                <div>
+                    <h4><span class="en">SITE</span><span class="zh">網站</span></h4>
+                    <ul>
+                        <li><a href="services.html"><span class="en">Plans</span><span class="zh">合作方式</span></a></li>
+                        <li><a href="projects.html"><span class="en">Projects</span><span class="zh">作品</span></a></li>
+                        <li><a href="product.html"><span class="en">Product Development</span><span class="zh">產品開發（個人與新創）</span></a></li>
+                        <li><a href="blog.html"><span class="en">Notes</span><span class="zh">技術筆記</span></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4><span class="en">CONTACT</span><span class="zh">聯絡</span></h4>
+                    <ul>
+                        <li><a href="mailto:austinyoan@gmail.com">austinyoan@gmail.com</a></li>
+                        <li><a href="tel:+886961353313">+886 961-353-313</a></li>
+                        <li><a href="contact.html"><span class="en">LINE · Free assessment</span><span class="zh">LINE・免費需求評估</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <p>© Solveright Inc.</p>
+        </div>
+    </footer>
+
+    <script>
+        const langBtn = document.getElementById('lang-toggle-btn');
+        const body = document.body;
+        langBtn.addEventListener('click', () => {
+            body.classList.toggle('chinese-mode');
+            langBtn.textContent = body.classList.contains('chinese-mode') ? 'English' : '中文';
+        });
+    </script>
+</body>
+
+</html>

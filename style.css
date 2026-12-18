@@ -2622,3 +2622,180 @@ html.lenis body {
         animation: none;
     }
 }
+
+/* ==========================================================================
+   Field notes (blog.html, note_*.html)
+   ========================================================================== */
+@media (min-width: 961px) {
+    .cases.notes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+.note-hero h1 {
+    font-size: 2.5rem;
+    max-width: 960px;
+}
+.note-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    margin-top: 1.5rem;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+.note-dot {
+    margin: 0 0.5rem;
+}
+.note-body {
+    max-width: 780px;
+    margin: 0 auto;
+}
+.note-body h2 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--text-color);
+    margin: 2.75rem 0 1rem;
+}
+.note-body h2:first-child {
+    margin-top: 0;
+}
+.note-body p {
+    font-size: 1.04rem;
+    line-height: 1.95;
+    color: var(--text-color);
+    margin: 0 0 1.1rem;
+}
+.note-figure {
+    margin: 2rem 0 1.5rem;
+}
+.note-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 0.5px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+}
+.note-figure figcaption {
+    margin-top: 0.7rem;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+}
+.note-table-wrap {
+    overflow-x: auto;
+    margin: 0 0 1.5rem;
+    border: 0.5px solid var(--line);
+    border-radius: 14px;
+}
+.note-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+    line-height: 1.6;
+}
+.note-table th,
+.note-table td {
+    padding: 0.8rem 1rem;
+    text-align: left;
+    border-bottom: 0.5px solid var(--line);
+    vertical-align: top;
+}
+.note-table tbody tr:last-child th,
+.note-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+.note-table thead th {
+    background: var(--accent-soft);
+    color: var(--text-color);
+    font-weight: 700;
+    white-space: nowrap;
+}
+.note-table tbody th {
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+.note-table td {
+    font-weight: 700;
+    color: var(--text-color);
+    white-space: nowrap;
+}
+.note-box,
+.note-refs {
+    margin-top: 2.5rem;
+    padding: 1.5rem 1.75rem;
+    border-radius: 14px;
+}
+.note-box {
+    background: #f7f5f2;
+    border: 0.5px solid var(--line);
+}
+.note-refs {
+    padding: 0;
+}
+.note-box h3,
+.note-refs h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin: 0 0 0.75rem;
+}
+.note-box ul,
+.note-refs ol {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.8;
+}
+.note-box li + li,
+.note-refs li + li {
+    margin-top: 0.35rem;
+}
+.note-refs a {
+    color: var(--accent-color);
+    word-break: break-all;
+}
+.note-cta {
+    margin-bottom: 4rem;
+}
+.note-more-head {
+    margin-bottom: 1.5rem;
+}
+.note-soon {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 0.5px solid var(--line);
+}
+.note-soon li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1.1rem 0;
+    border-bottom: 0.5px solid var(--line);
+}
+.note-soon-title {
+    font-weight: 700;
+    color: var(--text-color);
+}
+.note-soon .case-tags {
+    margin-bottom: 0;
+}
+@media (max-width: 640px) {
+    .note-hero h1 {
+        font-size: 1.8rem !important;
+    }
+    .note-body p {
+        font-size: 1rem;
+    }
+    .note-box {
+        padding: 1.25rem 1.2rem;
+    }
+    .note-table th,
+    .note-table td {
+        padding: 0.7rem 0.8rem;
+    }
+}

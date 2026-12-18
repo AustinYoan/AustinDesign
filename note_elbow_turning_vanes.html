@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>觸媒、濾袋、風機前的直角彎頭：導流葉片的效果 | 是睿科技</title>
+    <meta name="description" content="直角彎頭後緊接 SCR 觸媒、濾袋室或風機時的偏流問題，以 2D CFD 比較加裝導流葉片前後的速度分布、回流與壓損，並對照 SCR 系統 CFD 文獻。">
+    <meta property="og:title" content="觸媒、濾袋、風機前的直角彎頭：導流葉片的效果 | 是睿科技">
+    <meta property="og:description" content="直角彎頭後緊接 SCR 觸媒、濾袋室或風機時的偏流問題，以 2D CFD 比較加裝導流葉片前後的速度分布、回流與壓損，並對照 SCR 系統 CFD 文獻。">
+    <meta property="og:url" content="https://austindesign.tw/note_elbow_turning_vanes.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://austindesign.tw/assets/notes/elbow-turning-vanes.jpg">
+    <link rel="canonical" href="https://austindesign.tw/note_elbow_turning_vanes.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+    <script src="site.js" defer></script>
+    <script>
+        // Hold the hero animation until the Chinese font has loaded (1 s at most)
+        (function (root) {
+            var done = function () { root.classList.remove('fonts-loading'); };
+            root.classList.add('fonts-loading');
+            if (document.fonts && document.fonts.load) {
+                Promise.all([
+                    document.fonts.load('900 1em "Noto Sans TC"', '工程'),
+                    document.fonts.load('400 1em "Noto Sans TC"', '工程')
+                ]).then(done, done);
+            } else {
+                done();
+            }
+            setTimeout(done, 1000);
+        })(document.documentElement);
+    </script>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZGMELF4GDL"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-ZGMELF4GDL');
+    </script>
+</head>
+
+<body class="lang-en chinese-mode">
+    <header class="site-header">
+        <a href="index.html" class="site-brand">是睿科技 <small>SOLVERIGHT</small></a>
+        <nav class="site-links">
+            <a href="services.html" class="hide-mobile"><span class="en">Plans</span><span class="zh">合作方式</span></a>
+            <a href="projects.html" class="hide-mobile"><span class="en">Projects</span><span class="zh">作品</span></a>
+            <a href="product.html" class="hide-mobile"><span class="en">Product Dev</span><span class="zh">產品開發</span></a>
+            <a href="contact.html" class="nav-cta"><span class="en">Contact</span><span class="zh">聯絡</span></a>
+            <button id="lang-toggle-btn" class="lang-btn">English</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+        <section class="page-hero note-hero">
+            <div class="wrap fade-in-up">
+                <div class="sec-label"><span class="en">FIELD NOTES · CFD</span><span class="zh">技術筆記・CFD</span></div>
+                <h1><span class="en">The elbow before your catalyst, filter or fan: what turning vanes do</span><span class="zh">觸媒、濾袋、風機前的直角彎頭：導流葉片的效果</span></h1>
+                <p class="lead"><span class="en">Uneven flow into equipment often comes from the 90° elbow upstream, not from the equipment itself.</span><span class="zh">設備偏流常見的原因不在設備本身，而在上游的直角彎頭。</span></p>
+                <div class="note-meta"><span class="en">Dec 2026</span><span class="zh">2026.12</span><span class="note-dot">·</span><span class="en">Solveright engineering team</span><span class="zh">是睿科技 工程團隊</span></div>
+            </div>
+        </section>
+
+        <!-- Article -->
+        <section class="band band-white">
+            <div class="wrap">
+                <article class="note-body">
+                    <h2><span class="en">The problem</span><span class="zh">現場常見的狀況</span></h2>
+                    <p><span class="en">As air turns a corner it is thrown to the outer wall, and the flow separates from the inner wall into a backflow zone. When an SCR catalyst, a filter chamber or a fan inlet sits right after the elbow, the equipment receives a skewed velocity profile.</span><span class="zh">氣流轉彎時被甩向外側，內側脫離壁面形成回流區。彎頭後若緊接 SCR 觸媒、濾袋室或風機入口，設備承受的就是速度分布偏斜的氣流。</span></p>
+                    <h2><span class="en">Simplified model comparison</span><span class="zh">簡化模型比較</span></h2>
+                    <p><span class="en">We compared a plain 90° elbow with the same elbow fitted with six turning vanes in a simplified 2D model, measuring one duct width downstream of the elbow.</span><span class="zh">以 2D 簡化模型比較直角彎頭與加裝 6 片導流葉片的彎頭，量測斷面位於彎頭後 1 倍管寬。</span></p>
+                    <figure class="note-figure">
+                        <img src="assets/notes/elbow-turning-vanes.jpg" alt="直角彎頭與加裝 6 片導流葉片的 2D 流場速度分布對比" width="1303" height="1113" loading="lazy">
+                        <figcaption><span class="en">Velocity normalised by inlet mean velocity. Simplified 2D model (LBM), for illustration of the trend.</span><span class="zh">色階為風速 ÷ 進氣平均風速。2D 簡化模型（LBM），用於說明趨勢。</span></figcaption>
+                    </figure>
+                    <div class="note-table-wrap">
+                        <table class="note-table">
+                            <thead><tr><th><span class="en"></span><span class="zh"></span></th><th><span class="en">Plain elbow</span><span class="zh">直角彎頭</span></th><th><span class="en">6 turning vanes</span><span class="zh">加 6 片導流葉片</span></th></tr></thead>
+                            <tbody>
+                            <tr><th scope="row"><span class="en">Peak / mean velocity (1 duct width downstream)</span><span class="zh">最大風速 ÷ 斷面平均（彎頭後 1 倍管寬）</span></th><td><span class="en">2.0×</span><span class="zh">2.0 倍</span></td><td><span class="en">1.7×</span><span class="zh">1.7 倍</span></td></tr>
+                            <tr><th scope="row"><span class="en">Share of section in backflow</span><span class="zh">回流斷面比例</span></th><td><span class="en">26%</span><span class="zh">26%</span></td><td><span class="en">16%</span><span class="zh">16%</span></td></tr>
+                            <tr><th scope="row"><span class="en">Total pressure loss of the elbow section (this model)</span><span class="zh">彎頭段總壓損（本模型）</span></th><td><span class="en">Baseline</span><span class="zh">基準</span></td><td><span class="en">About −40%</span><span class="zh">約 −40%</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h2><span class="en">What the literature says</span><span class="zh">文獻怎麼說</span></h2>
+                    <p><span class="en">A CFD study of a full SCR denitrification system (Hu et al., 2022) found backflow at the elbows without guide vanes and a velocity coefficient of variation of 33.6% on the upper catalyst layer; the guide-vane layouts brought it down to 7–12%.</span><span class="zh">一套 SCR 脫硝系統的 CFD 研究（Hu et al., 2022）中，沒有導流片時彎頭處出現回流，觸媒上層速度變異係數為 33.6%；加導流片的幾種方案降到 7–12%。</span></p>
+                    <p><span class="en">That study's optimised layout also includes a flow-straightening grid, and its overall system pressure drop rose from 1644 Pa to 1855 Pa. The 40% reduction above refers only to the elbow section in our model.</span><span class="zh">該研究的優化方案另含整流格柵，整體系統壓損由 1644 Pa 升至 1855 Pa。上表的壓損降幅只指本模型的彎頭段，與該研究的系統壓損不同。</span></p>
+                    <h2><span class="en">Design takeaways</span><span class="zh">設計建議</span></h2>
+                    <p><span class="en">Turning vanes are a few curved plates, yet they improve both uniformity and pressure loss. Where there is no room for a straight run after the elbow, they are usually the cheapest fix.</span><span class="zh">導流葉片只是幾片彎板，卻能同時改善均勻度與壓損。彎頭後沒有空間拉直管時，通常是成本最低的改善方式。</span></p>
+                    <p><span class="en">The number, spacing and position of the vanes change the result, so check the layout by simulation at the design stage.</span><span class="zh">葉片數量、間距與位置都會影響效果，建議在設計階段以模擬確認排法。</span></p>
+                    <div class="note-box">
+                        <h3><span class="en">Model conditions and limits</span><span class="zh">模型條件與限制</span></h3>
+                        <ul>
+                            <li><span class="en">2D model; the effective Reynolds number is far below a real duct and the wall boundary layer is not fully resolved.</span><span class="zh">2D 模型；有效雷諾數遠低於實際風管，壁面邊界層未完整解析。</span></li>
+                            <li><span class="en">Uniform inlet, no-slip walls; 80,000 steps, time-averaged over the last 40,000.</span><span class="zh">入口均勻流、無滑移壁面；計算 80,000 步，取後 40,000 步時間平均。</span></li>
+                            <li><span class="en">Pressure loss: mass-weighted total pressure from 2 duct widths upstream to 4 downstream, normalised by inlet dynamic pressure (3.14 → 1.87).</span><span class="zh">壓損為彎頭上游 2 倍管寬至下游 4 倍管寬的質量加權總壓差，以入口動壓無因次化（3.14 → 1.87）。</span></li>
+                            <li><span class="en">Further downstream the difference narrows (peak/mean 1.65 vs 1.51 at 4 duct widths), so only the 1-width result is quoted.</span><span class="zh">下游越遠兩案差距越小（4 倍管寬處最大風速比 1.65 對 1.51），因此只列 1 倍管寬的結果。</span></li>
+                        </ul>
+                    </div>
+                    <div class="note-refs">
+                        <h3><span class="en">References</span><span class="zh">參考文獻</span></h3>
+                        <ol>
+                            <li>Hu, B., Chen, C., Jiang, S., Liu, X., & Dai, Q. (2022). Investigating the Optimization Design of Internal Flow Fields Using a Selective Catalytic Reduction Device and Computational Fluid Dynamics. <em>Energies</em>, 15(4), 1451. <a href="https://doi.org/10.3390/en15041451" target="_blank" rel="noopener">https://doi.org/10.3390/en15041451</a></li>
+                        </ol>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="band">
+            <div class="wrap">
+                <div class="cta-card note-cta">
+                    <h2><span class="en">Seeing the same thing on your equipment?</span><span class="zh">你的設備有類似狀況？</span></h2>
+                    <p><span class="en">Send us the drawings or site photos. We'll tell you whether a simulation is worth it and what it would cost. The assessment is free.</span><span class="zh">提供圖面或現場照片，我們先判斷值不值得做模擬、需要多少成本，評估免費。</span></p>
+                    <a href="contact.html" class="btn-white"><span class="en">Free Needs Assessment →</span><span class="zh">免費需求評估 →</span></a>
+                </div>
+                <div class="sec-head note-more-head">
+                    <div class="sec-label"><span class="en">MORE NOTES</span><span class="zh">更多技術筆記</span></div>
+                </div>
+                <div class="cases">
+                    <a href="note_diffuser_angle.html" class="case">
+                        <span class="case-media"><img src="assets/notes/diffuser-angle-card.jpg" alt="半角 25° 與 6° 擴散段的 2D 流場速度分布對比" loading="lazy"></span>
+                        <div class="case-body">
+                            <div class="case-tags"><span class="case-tag"><span class="en">CFD</span><span class="zh">CFD</span></span><span class="case-tag"><span class="en">Fans</span><span class="zh">風機</span></span><span class="case-tag"><span class="en">Ductwork</span><span class="zh">風管設計</span></span></div>
+                            <h3><span class="en">What happens when a fan outlet diffuser is too short</span><span class="zh">風機出口的擴散段做短了，會發生什麼事</span></h3>
+                            <p><span class="en">At a 25° half-angle the flow leaves the wall and jets into the next unit. At 6° it arrives without backflow.</span><span class="zh">半角 25° 時氣流脫離壁面、噴流衝進下游設備；改為 6° 後，到設備入口已無回流。</span></p>
+                            <span class="text-link"><span class="en">Read note →</span><span class="zh">閱讀筆記 →</span></span>
+                        </div>
+                    </a>
+                    <a href="note_opening_corner_radius.html" class="case">
+                        <span class="case-media"><img src="assets/notes/opening-corner-radius-card.jpg" alt="開口近尖角 R0.5 與圓角 R5 的 2D 應力分布對比" loading="lazy"></span>
+                        <div class="case-body">
+                            <div class="case-tags"><span class="case-tag"><span class="en">FEA</span><span class="zh">FEA</span></span><span class="case-tag"><span class="en">Sheet metal</span><span class="zh">鈑金設計</span></span><span class="case-tag"><span class="en">Stress</span><span class="zh">應力分析</span></span></div>
+                            <h3><span class="en">Why sheet metal cracks at cutout corners: corner radius and stress concentration</span><span class="zh">鈑金開口總是從角落裂開：圓角半徑與應力集中</span></h3>
+                            <p><span class="en">Same 60 × 30 mm cutout, only the corner radius changed: R5 instead of R0.5 halves the peak stress.</span><span class="zh">同一個 60 × 30 mm 開口只改角落半徑，R0.5 改為 R5，峰值應力少一半以上。</span></p>
+                            <span class="text-link"><span class="en">Read note →</span><span class="zh">閱讀筆記 →</span></span>
+                        </div>
+                    </a>
+                    <a href="note_bracket_resonance.html" class="case">
+                        <span class="case-media"><img src="assets/notes/bracket-resonance-card.jpg" alt="3 mm 與 4 mm 懸臂支架的振幅放大倍率頻率響應對比" loading="lazy"></span>
+                        <div class="case-body">
+                            <div class="case-tags"><span class="case-tag"><span class="en">Vibration</span><span class="zh">振動分析</span></span><span class="case-tag"><span class="en">Resonance</span><span class="zh">共振</span></span><span class="case-tag"><span class="en">Brackets</span><span class="zh">支架設計</span></span></div>
+                            <h3><span class="en">A bracket that shakes and keeps loosening its bolts: check the natural frequency</span><span class="zh">設備一開機支架就抖、螺絲一直鬆：先查固有頻率</span></h3>
+                            <p><span class="en">A 3 mm bracket sits 4% from motor speed and amplifies vibration about 10×. One more millimetre moves it 46% away.</span><span class="zh">3 mm 支架固有頻率離馬達轉速只差 4%，振幅放大約 10 倍；加厚 1 mm 後避開 46%。</span></p>
+                            <span class="text-link"><span class="en">Read note →</span><span class="zh">閱讀筆記 →</span></span>
+                        </div>
+                    </a>
+                </div>
+                <div class="more-row"><a href="blog.html" class="text-link"><span class="en">All field notes →</span><span class="zh">全部技術筆記 →</span></a></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">是睿科技<small>SOLVERIGHT</small></div>
+                    <p>
+                        <span class="en">Solveright Inc. Remote outsourced engineers for mechanical design, simulation and controls. Based in Taipei, serving all of Taiwan.</span>
+                        <span class="zh">是睿科技股份有限公司。遠端外包工程團隊：機構設計、分析模擬、電控韌體。台北，遠端服務全台。</span>
+                    </p>
+                </div>
+                <div>
+                    <h4><span class="en">SITE</span><span class="zh">網站</span></h4>
+                    <ul>
+                        <li><a href="services.html"><span class="en">Plans</span><span class="zh">合作方式</span></a></li>
+                        <li><a href="projects.html"><span class="en">Projects</span><span class="zh">作品</span></a></li>
+                        <li><a href="product.html"><span class="en">Product Development</span><span class="zh">產品開發（個人與新創）</span></a></li>
+                        <li><a href="blog.html"><span class="en">Notes</span><span class="zh">技術筆記</span></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4><span class="en">CONTACT</span><span class="zh">聯絡</span></h4>
+                    <ul>
+                        <li><a href="mailto:austinyoan@gmail.com">austinyoan@gmail.com</a></li>
+                        <li><a href="tel:+886961353313">+886 961-353-313</a></li>
+                        <li><a href="contact.html"><span class="en">LINE · Free assessment</span><span class="zh">LINE・免費需求評估</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <p>© Solveright Inc.</p>
+        </div>
+    </footer>
+
+    <script>
+        const langBtn = document.getElementById('lang-toggle-btn');
+        const body = document.body;
+        langBtn.addEventListener('click', () => {
+            body.classList.toggle('chinese-mode');
+            langBtn.textContent = body.classList.contains('chinese-mode') ? 'English' : '中文';
+        });
+    </script>
+</body>
+
+</html>

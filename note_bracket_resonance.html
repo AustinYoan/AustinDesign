@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>設備一開機支架就抖、螺絲一直鬆：先查固有頻率 | 是睿科技</title>
+    <meta name="description" content="設備支架振動與螺絲鬆脫的共振成因，以懸臂樑含末端質量模型比較支架厚度對固有頻率與振幅放大倍率的影響，並對照馬達支座現場改善案例。">
+    <meta property="og:title" content="設備一開機支架就抖、螺絲一直鬆：先查固有頻率 | 是睿科技">
+    <meta property="og:description" content="設備支架振動與螺絲鬆脫的共振成因，以懸臂樑含末端質量模型比較支架厚度對固有頻率與振幅放大倍率的影響，並對照馬達支座現場改善案例。">
+    <meta property="og:url" content="https://austindesign.tw/note_bracket_resonance.html">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://austindesign.tw/assets/notes/bracket-resonance.jpg">
+    <link rel="canonical" href="https://austindesign.tw/note_bracket_resonance.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+    <script src="site.js" defer></script>
+    <script>
+        // Hold the hero animation until the Chinese font has loaded (1 s at most)
+        (function (root) {
+            var done = function () { root.classList.remove('fonts-loading'); };
+            root.classList.add('fonts-loading');
+            if (document.fonts && document.fonts.load) {
+                Promise.all([
+                    document.fonts.load('900 1em "Noto Sans TC"', '工程'),
+                    document.fonts.load('400 1em "Noto Sans TC"', '工程')
+                ]).then(done, done);
+            } else {
+                done();
+            }
+            setTimeout(done, 1000);
+        })(document.documentElement);
+    </script>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZGMELF4GDL"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-ZGMELF4GDL');
+    </script>
+</head>
+
+<body class="lang-en chinese-mode">
+    <header class="site-header">
+        <a href="index.html" class="site-brand">是睿科技 <small>SOLVERIGHT</small></a>
+        <nav class="site-links">
+            <a href="services.html" class="hide-mobile"><span class="en">Plans</span><span class="zh">合作方式</span></a>
+            <a href="projects.html" class="hide-mobile"><span class="en">Projects</span><span class="zh">作品</span></a>
+            <a href="product.html" class="hide-mobile"><span class="en">Product Dev</span><span class="zh">產品開發</span></a>
+            <a href="contact.html" class="nav-cta"><span class="en">Contact</span><span class="zh">聯絡</span></a>
+            <button id="lang-toggle-btn" class="lang-btn">English</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+        <section class="page-hero note-hero">
+            <div class="wrap fade-in-up">
+                <div class="sec-label"><span class="en">FIELD NOTES · VIBRATION</span><span class="zh">技術筆記・振動分析</span></div>
+                <h1><span class="en">A bracket that shakes and keeps loosening its bolts: check the natural frequency</span><span class="zh">設備一開機支架就抖、螺絲一直鬆：先查固有頻率</span></h1>
+                <p class="lead"><span class="en">When a bracket's natural frequency is close to the motor speed, even a small excitation is amplified several times.</span><span class="zh">支架固有頻率接近馬達轉速時，很小的激振力也會被放大數倍。</span></p>
+                <div class="note-meta"><span class="en">Dec 2026</span><span class="zh">2026.12</span><span class="note-dot">·</span><span class="en">Solveright engineering team</span><span class="zh">是睿科技 工程團隊</span></div>
+            </div>
+        </section>
+
+        <!-- Article -->
+        <section class="band band-white">
+            <div class="wrap">
+                <article class="note-body">
+                    <h2><span class="en">The problem</span><span class="zh">現場常見的狀況</span></h2>
+                    <p><span class="en">When one bracket shakes noticeably in operation and its bolts keep working loose, the cause is often resonance: the bracket's natural frequency is close to the running speed of a motor or fan.</span><span class="zh">設備運轉時某個支架振動特別明顯、螺絲反覆鬆脫，原因常是共振：支架的固有頻率接近馬達或風機的轉速。</span></p>
+                    <h2><span class="en">Simplified model comparison</span><span class="zh">簡化模型比較</span></h2>
+                    <p><span class="en">Cantilever beam with a tip mass: 40 mm wide flat bar, 150 mm long, 0.5 kg at the free end. Excitation is a 4-pole motor at 1750 rpm (29.2 Hz); amplification uses a single-degree-of-freedom response with an assumed 2% damping ratio.</span><span class="zh">懸臂樑含末端質量模型：40 mm 寬扁鐵、長 150 mm、末端掛 0.5 kg。激振為 1750 rpm 的 4 極馬達（29.2 Hz）；振幅放大倍率以單自由度響應計算，阻尼比假設 2%。</span></p>
+                    <figure class="note-figure">
+                        <img src="assets/notes/bracket-resonance.jpg" alt="3 mm 與 4 mm 懸臂支架的振幅放大倍率頻率響應對比" width="1300" height="1020" loading="lazy">
+                        <figcaption><span class="en">Amplification relative to static deflection. Simplified cantilever model (Euler–Bernoulli with tip mass, assumed 2% damping), for illustration of the trend.</span><span class="zh">縱軸為振幅相對靜態變形的放大倍率。簡化懸臂樑模型（Euler–Bernoulli 含末端質量，假設阻尼比 2%），用於說明趨勢。</span></figcaption>
+                    </figure>
+                    <div class="note-table-wrap">
+                        <table class="note-table">
+                            <thead><tr><th><span class="en"></span><span class="zh"></span></th><th><span class="en">40 × 3 mm</span><span class="zh">40 × 3 mm</span></th><th><span class="en">40 × 4 mm</span><span class="zh">40 × 4 mm</span></th></tr></thead>
+                            <tbody>
+                            <tr><th scope="row"><span class="en">First natural frequency</span><span class="zh">第一固有頻率</span></th><td><span class="en">27.9 Hz</span><span class="zh">27.9 Hz</span></td><td><span class="en">42.5 Hz</span><span class="zh">42.5 Hz</span></td></tr>
+                            <tr><th scope="row"><span class="en">Margin from 29.2 Hz running speed</span><span class="zh">與 29.2 Hz 轉速的間距</span></th><td><span class="en">4.3% below</span><span class="zh">低 4.3%</span></td><td><span class="en">45.8% above</span><span class="zh">高 45.8%</span></td></tr>
+                            <tr><th scope="row"><span class="en">Amplification at 29.2 Hz (2% damping)</span><span class="zh">29.2 Hz 振幅放大倍率（阻尼比 2%）</span></th><td><span class="en">9.9×</span><span class="zh">9.9 倍</span></td><td><span class="en">1.9×</span><span class="zh">1.9 倍</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h2><span class="en">What the literature says</span><span class="zh">文獻怎麼說</span></h2>
+                    <p><span class="en">A field case (Al Dossary & Khalaf Allah, 2025): a 4-pole blower motor support had a natural frequency of 32 Hz against a 30 Hz running speed. Adding two cross beams reduced axial vibration from about 5.5 to about 2.5 mm/s. The authors recommend keeping at least a 20% margin between natural frequency and running speed.</span><span class="zh">現場案例（Al Dossary & Khalaf Allah, 2025）：一台 4 極鼓風機馬達的支座固有頻率 32 Hz，貼近 30 Hz 轉速；加上兩根橫撐後，軸向振動由約 5.5 降到約 2.5 mm/s。作者建議固有頻率與轉速至少保持 20% 間距。</span></p>
+                    <h2><span class="en">Design takeaways</span><span class="zh">設計建議</span></h2>
+                    <p><span class="en">One more millimetre of thickness or a single stiffener costs little but changes the vibration several times over.</span><span class="zh">多 1 mm 板厚或加一片補強，成本很低，振動卻差了好幾倍。</span></p>
+                    <p><span class="en">Check the second harmonic as well: in this model a 5 mm bar reaches 58.8 Hz, right at twice the running speed (58.3 Hz). Stiffer is not automatically better.</span><span class="zh">同時要檢查 2 倍轉速：本模型若加厚到 5 mm，固有頻率 58.8 Hz，正好落在 2 倍轉速 58.3 Hz 附近，並不是越硬越好。</span></p>
+                    <p><span class="en">Calculate bracket frequencies at the design stage; it is cheaper than re-tightening bolts after commissioning.</span><span class="zh">設計階段先算支架頻率，比上線後一直補鎖螺絲划算。</span></p>
+                    <div class="note-box">
+                        <h3><span class="en">Model conditions and limits</span><span class="zh">模型條件與限制</span></h3>
+                        <ul>
+                            <li><span class="en">Ideal fixed end. A bolted joint is less stiff, so the real natural frequency will be lower; keep extra margin.</span><span class="zh">理想固定端。實際螺栓連接剛性較低，固有頻率會更低，間距要多留。</span></li>
+                            <li><span class="en">The amplification factor is sensitive to the assumed damping; only the first bending mode and 1× running-speed excitation are considered.</span><span class="zh">放大倍率對阻尼假設敏感；只考慮第一彎曲模態與 1 倍轉速激振。</span></li>
+                        </ul>
+                    </div>
+                    <div class="note-refs">
+                        <h3><span class="en">References</span><span class="zh">參考文獻</span></h3>
+                        <ol>
+                            <li>Al Dossary, S., & Khalaf Allah, W. (2025, Nov. 24). Mitigating structural resonance in an electric motor support: A field case study. <em>Hydrocarbon Processing</em>. <a href="https://hydrocarbonprocessing.com/news/2025/11/digital-exclusive-mitigating-structural-resonance-in-an-electric-motor-support-a-field-case-study/" target="_blank" rel="noopener">https://hydrocarbonprocessing.com/news/2025/11/digital-exclusive-mitigating-structural-resonance-in-an-electric-motor-support-a-field-case-study/</a></li>
+                        </ol>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="band">
+            <div class="wrap">
+                <div class="cta-card note-cta">
+                    <h2><span class="en">Seeing the same thing on your equipment?</span><span class="zh">你的設備有類似狀況？</span></h2>
+                    <p><span class="en">Send us the drawings or site photos. We'll tell you whether a simulation is worth it and what it would cost. The assessment is free.</span><span class="zh">提供圖面或現場照片，我們先判斷值不值得做模擬、需要多少成本，評估免費。</span></p>
+                    <a href="contact.html" class="btn-white"><span class="en">Free Needs Assessment →</span><span class="zh">免費需求評估 →</span></a>
+                </div>
+                <div class="sec-head note-more-head">
+                    <div class="sec-label"><span class="en">MORE NOTES</span><span class="zh">更多技術筆記</span></div>
+                </div>
+                <div class="cases">
+                    <a href="note_elbow_turning_vanes.html" class="case">
+                        <span class="case-media"><img src="assets/notes/elbow-turning-vanes-card.jpg" alt="直角彎頭與加裝 6 片導流葉片的 2D 流場速度分布對比" loading="lazy"></span>
+                        <div class="case-body">
+                            <div class="case-tags"><span class="case-tag"><span class="en">CFD</span><span class="zh">CFD</span></span><span class="case-tag"><span class="en">Ductwork</span><span class="zh">風管設計</span></span><span class="case-tag"><span class="en">SCR</span><span class="zh">SCR 脫硝</span></span></div>
+                            <h3><span class="en">The elbow before your catalyst, filter or fan: what turning vanes do</span><span class="zh">觸媒、濾袋、風機前的直角彎頭：導流葉片的效果</span></h3>
+                            <p><span class="en">Uneven flow often starts at the upstream elbow. Six turning vanes cut the peak velocity and the backflow zone.</span><span class="zh">設備偏流常源自上游彎頭。加 6 片導流葉片，峰值風速與回流區都縮小。</span></p>
+                            <span class="text-link"><span class="en">Read note →</span><span class="zh">閱讀筆記 →</span></span>
+                        </div>
+                    </a>
+                    <a href="note_diffuser_angle.html" class="case">
+                        <span class="case-media"><img src="assets/notes/diffuser-angle-card.jpg" alt="半角 25° 與 6° 擴散段的 2D 流場速度分布對比" loading="lazy"></span>
+                        <div class="case-body">
+                            <div class="case-tags"><span class="case-tag"><span class="en">CFD</span><span class="zh">CFD</span></span><span class="case-tag"><span class="en">Fans</span><span class="zh">風機</span></span><span class="case-tag"><span class="en">Ductwork</span><span class="zh">風管設計</span></span></div>
+                            <h3><span class="en">What happens when a fan outlet diffuser is too short</span><span class="zh">風機出口的擴散段做短了，會發生什麼事</span></h3>
+                            <p><span class="en">At a 25° half-angle the flow leaves the wall and jets into the next unit. At 6° it arrives without backflow.</span><span class="zh">半角 25° 時氣流脫離壁面、噴流衝進下游設備；改為 6° 後，到設備入口已無回流。</span></p>
+                            <span class="text-link"><span class="en">Read note →</span><span class="zh">閱讀筆記 →</span></span>
+                        </div>
+                    </a>
+                    <a href="note_opening_corner_radius.html" class="case">
+                        <span class="case-media"><img src="assets/notes/opening-corner-radius-card.jpg" alt="開口近尖角 R0.5 與圓角 R5 的 2D 應力分布對比" loading="lazy"></span>
+                        <div class="case-body">
+                            <div class="case-tags"><span class="case-tag"><span class="en">FEA</span><span class="zh">FEA</span></span><span class="case-tag"><span class="en">Sheet metal</span><span class="zh">鈑金設計</span></span><span class="case-tag"><span class="en">Stress</span><span class="zh">應力分析</span></span></div>
+                            <h3><span class="en">Why sheet metal cracks at cutout corners: corner radius and stress concentration</span><span class="zh">鈑金開口總是從角落裂開：圓角半徑與應力集中</span></h3>
+                            <p><span class="en">Same 60 × 30 mm cutout, only the corner radius changed: R5 instead of R0.5 halves the peak stress.</span><span class="zh">同一個 60 × 30 mm 開口只改角落半徑，R0.5 改為 R5，峰值應力少一半以上。</span></p>
+                            <span class="text-link"><span class="en">Read note →</span><span class="zh">閱讀筆記 →</span></span>
+                        </div>
+                    </a>
+                </div>
+                <div class="more-row"><a href="blog.html" class="text-link"><span class="en">All field notes →</span><span class="zh">全部技術筆記 →</span></a></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">是睿科技<small>SOLVERIGHT</small></div>
+                    <p>
+                        <span class="en">Solveright Inc. Remote outsourced engineers for mechanical design, simulation and controls. Based in Taipei, serving all of Taiwan.</span>
+                        <span class="zh">是睿科技股份有限公司。遠端外包工程團隊：機構設計、分析模擬、電控韌體。台北，遠端服務全台。</span>
+                    </p>
+                </div>
+                <div>
+                    <h4><span class="en">SITE</span><span class="zh">網站</span></h4>
+                    <ul>
+                        <li><a href="services.html"><span class="en">Plans</span><span class="zh">合作方式</span></a></li>
+                        <li><a href="projects.html"><span class="en">Projects</span><span class="zh">作品</span></a></li>
+                        <li><a href="product.html"><span class="en">Product Development</span><span class="zh">產品開發（個人與新創）</span></a></li>
+                        <li><a href="blog.html"><span class="en">Notes</span><span class="zh">技術筆記</span></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4><span class="en">CONTACT</span><span class="zh">聯絡</span></h4>
+                    <ul>
+                        <li><a href="mailto:austinyoan@gmail.com">austinyoan@gmail.com</a></li>
+                        <li><a href="tel:+886961353313">+886 961-353-313</a></li>
+                        <li><a href="contact.html"><span class="en">LINE · Free assessment</span><span class="zh">LINE・免費需求評估</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <p>© Solveright Inc.</p>
+        </div>
+    </footer>
+
+    <script>
+        const langBtn = document.getElementById('lang-toggle-btn');
+        const body = document.body;
+        langBtn.addEventListener('click', () => {
+            body.classList.toggle('chinese-mode');
+            langBtn.textContent = body.classList.contains('chinese-mode') ? 'English' : '中文';
+        });
+    </script>
+</body>
+
+</html>

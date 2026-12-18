@@ -5,15 +5,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>技術筆記 | 是睿科技</title>
-    <meta name="description" content="做過的事、踩過的坑、想清楚的事。Austin 的工程技術筆記：嵌入式系統、CFD 模擬、製造工藝。">
+    <meta name="description" content="是睿科技的工程技術筆記：以簡化模型與文獻說明風管彎頭、擴散段、鈑金開口、支架共振等設備設計問題。">
     <meta property="og:title" content="技術筆記 | 是睿科技">
-    <meta property="og:description" content="做過的事、踩過的坑、想清楚的事。Things I've built, broken, and figured out.">
+    <meta property="og:description" content="是睿科技的工程技術筆記：以簡化模型與文獻說明風管彎頭、擴散段、鈑金開口、支架共振等設備設計問題。">
     <meta property="og:url" content="https://austindesign.tw/blog.html">
     <meta property="og:type" content="website">
+    <meta property="og:image" content="https://austindesign.tw/assets/notes/elbow-turning-vanes.jpg">
+    <link rel="canonical" href="https://austindesign.tw/blog.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+    <script src="site.js" defer></script>
+    <script>
+        // Hold the hero animation until the Chinese font has loaded (1 s at most)
+        (function (root) {
+            var done = function () { root.classList.remove('fonts-loading'); };
+            root.classList.add('fonts-loading');
+            if (document.fonts && document.fonts.load) {
+                Promise.all([
+                    document.fonts.load('900 1em "Noto Sans TC"', '工程'),
+                    document.fonts.load('400 1em "Noto Sans TC"', '工程')
+                ]).then(done, done);
+            } else {
+                done();
+            }
+            setTimeout(done, 1000);
+        })(document.documentElement);
+    </script>
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZGMELF4GDL"></script>
@@ -23,274 +43,126 @@
         gtag('js', new Date());
         gtag('config', 'G-ZGMELF4GDL');
     </script>
-    <style>
-        /* ── Page Layout ── */
-        .blog-page {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 7rem 2rem 5rem;
-        }
-
-        /* ── Hero ── */
-        .blog-hero {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-        .blog-hero h1 {
-            font-size: 2.8rem;
-            font-weight: 700;
-            line-height: 1.3;
-            margin-bottom: 1rem;
-        }
-        .blog-hero p {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-        }
-
-        /* ── Blog Grid ── */
-        .blog-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            margin-bottom: 4rem;
-        }
-        @media (max-width: 900px) {
-            .blog-grid { grid-template-columns: repeat(2, 1fr); }
-            .blog-hero h1 { font-size: 2rem; }
-        }
-        @media (max-width: 600px) {
-            .blog-grid { grid-template-columns: 1fr; }
-        }
-
-        /* ── Blog Card ── */
-        .blog-card-wrap {
-            position: relative;
-        }
-        .blog-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 1.75rem;
-            border: 1.5px solid var(--border-color);
-            transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-            display: flex;
-            flex-direction: column;
-            gap: 0.85rem;
-            height: 100%;
-            box-sizing: border-box;
-        }
-        .blog-card:hover {
-            border-color: var(--accent-color);
-            transform: translateY(-4px);
-            box-shadow: 0 8px 28px rgba(255, 102, 0, 0.12);
-        }
-        .blog-card-meta {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-size: 0.82rem;
-            color: var(--text-secondary);
-        }
-        .blog-card-date {
-            opacity: 0.6;
-        }
-        .blog-card-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
-        }
-        .blog-card-tag {
-            font-size: 0.78rem;
-            color: var(--accent-color);
-            background: rgba(255, 102, 0, 0.08);
-            padding: 0.2rem 0.55rem;
-            border-radius: 20px;
-            font-weight: 400;
-        }
-        .blog-card-title {
-            font-size: 1.15rem;
-            font-weight: 700;
-            line-height: 1.45;
-            color: var(--text-color);
-            margin: 0;
-        }
-        .blog-card-summary {
-            font-size: 0.92rem;
-            color: var(--text-secondary);
-            line-height: 1.6;
-            margin: 0;
-            flex-grow: 1;
-        }
-
-        /* ── Coming Soon Overlay ── */
-        .coming-soon-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(10, 10, 10, 0.62);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            backdrop-filter: blur(2px);
-            -webkit-backdrop-filter: blur(2px);
-            pointer-events: none;
-            transition: opacity 0.25s ease;
-        }
-        .blog-card-wrap:hover .coming-soon-overlay {
-            opacity: 0.5;
-        }
-        .coming-soon-label {
-            font-size: 0.85rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: #fff;
-            background: rgba(255, 102, 0, 0.85);
-            padding: 0.4rem 1.1rem;
-            border-radius: 30px;
-        }
-        .coming-soon-label .zh { font-style: normal; }
-        .coming-soon-label .en { font-style: normal; }
-
-        /* ── Footer Nav ── */
-        .blog-footer-nav {
-            text-align: center;
-            padding-top: 1rem;
-        }
-    </style>
 </head>
 
 <body class="lang-en chinese-mode">
-    <nav style="position: fixed; top: 0; right: 0; padding: 20px; z-index: 1000; display: flex; gap: 1rem; align-items: center;">
-        <a href="index.html" class="lang-btn" style="text-decoration: none;">
-            <span class="en">Home</span>
-            <span class="zh">首頁</span>
-        </a>
-        <button id="lang-toggle-btn" class="lang-btn">English</button>
-    </nav>
+    <header class="site-header">
+        <a href="index.html" class="site-brand">是睿科技 <small>SOLVERIGHT</small></a>
+        <nav class="site-links">
+            <a href="services.html" class="hide-mobile"><span class="en">Plans</span><span class="zh">合作方式</span></a>
+            <a href="projects.html" class="hide-mobile"><span class="en">Projects</span><span class="zh">作品</span></a>
+            <a href="product.html" class="hide-mobile"><span class="en">Product Dev</span><span class="zh">產品開發</span></a>
+            <a href="contact.html" class="nav-cta"><span class="en">Contact</span><span class="zh">聯絡</span></a>
+            <button id="lang-toggle-btn" class="lang-btn">English</button>
+        </nav>
+    </header>
 
-    <main class="blog-page">
+    <main>
 
         <!-- Hero -->
-        <div class="blog-hero fade-in-up">
-            <h1>
-                <span class="zh">技術筆記</span>
-                <span class="en">Field Notes</span>
-            </h1>
-            <p>
-                <span class="zh">做過的事、踩過的坑、想清楚的事。</span>
-                <span class="en">Things I've built, broken, and figured out.</span>
-            </p>
-        </div>
+        <section class="page-hero">
+            <div class="wrap fade-in-up">
+                <div class="sec-label"><span class="en">FIELD NOTES</span><span class="zh">技術筆記</span></div>
+                <h1><span class="en">Things we've built, broken,<br><em>and figured out.</em></span><span class="zh">做過的事、踩過的坑、<br><em>想清楚的事。</em></span></h1>
+                <p class="lead"><span class="en">Common equipment problems, each explained with a simplified model, the literature and a design takeaway.</span><span class="zh">設備上常見的問題，每篇用一個簡化模型、文獻對照與設計建議說明。</span></p>
+            </div>
+        </section>
 
-        <!-- Blog Cards -->
-        <div class="blog-grid fade-in-up delay">
-
-            <!-- Card 1: RS485 -->
-            <div class="blog-card-wrap">
-                <div class="blog-card">
-                    <div class="blog-card-meta">
-                        <span class="blog-card-date">
-                            <span class="zh">即將發佈</span>
-                            <span class="en">Coming soon</span>
-                        </span>
-                    </div>
-                    <div class="blog-card-tags">
-                        <span class="blog-card-tag">#嵌入式系統</span>
-                        <span class="blog-card-tag">#硬體除錯</span>
-                    </div>
-                    <p class="blog-card-title">
-                        <span class="zh">RS485 通訊為什麼一直出問題</span>
-                        <span class="en">Why RS485 Keeps Failing You</span>
-                    </p>
-                    <p class="blog-card-summary">
-                        <span class="zh">終端電阻、接地、匹配阻抗——三個最常被忽略的原因。</span>
-                        <span class="en">Termination, grounding, impedance matching — the three things everyone skips.</span>
-                    </p>
-                </div>
-                <div class="coming-soon-overlay">
-                    <span class="coming-soon-label">
-                        <span class="zh">即將推出</span>
-                        <span class="en">Coming Soon</span>
-                    </span>
+        <!-- Notes -->
+        <section class="band band-white">
+            <div class="wrap">
+                <div class="cases notes-grid">
+                    <a href="note_elbow_turning_vanes.html" class="case">
+                        <span class="case-media"><img src="assets/notes/elbow-turning-vanes-card.jpg" alt="直角彎頭與加裝 6 片導流葉片的 2D 流場速度分布對比" loading="lazy"></span>
+                        <div class="case-body">
+                            <div class="case-tags"><span class="case-tag"><span class="en">CFD</span><span class="zh">CFD</span></span><span class="case-tag"><span class="en">Ductwork</span><span class="zh">風管設計</span></span><span class="case-tag"><span class="en">SCR</span><span class="zh">SCR 脫硝</span></span></div>
+                            <h3><span class="en">The elbow before your catalyst, filter or fan: what turning vanes do</span><span class="zh">觸媒、濾袋、風機前的直角彎頭：導流葉片的效果</span></h3>
+                            <p><span class="en">Uneven flow often starts at the upstream elbow. Six turning vanes cut the peak velocity and the backflow zone.</span><span class="zh">設備偏流常源自上游彎頭。加 6 片導流葉片，峰值風速與回流區都縮小。</span></p>
+                            <span class="text-link"><span class="en">Read note →</span><span class="zh">閱讀筆記 →</span></span>
+                        </div>
+                    </a>
+                    <a href="note_diffuser_angle.html" class="case">
+                        <span class="case-media"><img src="assets/notes/diffuser-angle-card.jpg" alt="半角 25° 與 6° 擴散段的 2D 流場速度分布對比" loading="lazy"></span>
+                        <div class="case-body">
+                            <div class="case-tags"><span class="case-tag"><span class="en">CFD</span><span class="zh">CFD</span></span><span class="case-tag"><span class="en">Fans</span><span class="zh">風機</span></span><span class="case-tag"><span class="en">Ductwork</span><span class="zh">風管設計</span></span></div>
+                            <h3><span class="en">What happens when a fan outlet diffuser is too short</span><span class="zh">風機出口的擴散段做短了，會發生什麼事</span></h3>
+                            <p><span class="en">At a 25° half-angle the flow leaves the wall and jets into the next unit. At 6° it arrives without backflow.</span><span class="zh">半角 25° 時氣流脫離壁面、噴流衝進下游設備；改為 6° 後，到設備入口已無回流。</span></p>
+                            <span class="text-link"><span class="en">Read note →</span><span class="zh">閱讀筆記 →</span></span>
+                        </div>
+                    </a>
+                    <a href="note_opening_corner_radius.html" class="case">
+                        <span class="case-media"><img src="assets/notes/opening-corner-radius-card.jpg" alt="開口近尖角 R0.5 與圓角 R5 的 2D 應力分布對比" loading="lazy"></span>
+                        <div class="case-body">
+                            <div class="case-tags"><span class="case-tag"><span class="en">FEA</span><span class="zh">FEA</span></span><span class="case-tag"><span class="en">Sheet metal</span><span class="zh">鈑金設計</span></span><span class="case-tag"><span class="en">Stress</span><span class="zh">應力分析</span></span></div>
+                            <h3><span class="en">Why sheet metal cracks at cutout corners: corner radius and stress concentration</span><span class="zh">鈑金開口總是從角落裂開：圓角半徑與應力集中</span></h3>
+                            <p><span class="en">Same 60 × 30 mm cutout, only the corner radius changed: R5 instead of R0.5 halves the peak stress.</span><span class="zh">同一個 60 × 30 mm 開口只改角落半徑，R0.5 改為 R5，峰值應力少一半以上。</span></p>
+                            <span class="text-link"><span class="en">Read note →</span><span class="zh">閱讀筆記 →</span></span>
+                        </div>
+                    </a>
+                    <a href="note_bracket_resonance.html" class="case">
+                        <span class="case-media"><img src="assets/notes/bracket-resonance-card.jpg" alt="3 mm 與 4 mm 懸臂支架的振幅放大倍率頻率響應對比" loading="lazy"></span>
+                        <div class="case-body">
+                            <div class="case-tags"><span class="case-tag"><span class="en">Vibration</span><span class="zh">振動分析</span></span><span class="case-tag"><span class="en">Resonance</span><span class="zh">共振</span></span><span class="case-tag"><span class="en">Brackets</span><span class="zh">支架設計</span></span></div>
+                            <h3><span class="en">A bracket that shakes and keeps loosening its bolts: check the natural frequency</span><span class="zh">設備一開機支架就抖、螺絲一直鬆：先查固有頻率</span></h3>
+                            <p><span class="en">A 3 mm bracket sits 4% from motor speed and amplifies vibration about 10×. One more millimetre moves it 46% away.</span><span class="zh">3 mm 支架固有頻率離馬達轉速只差 4%，振幅放大約 10 倍；加厚 1 mm 後避開 46%。</span></p>
+                            <span class="text-link"><span class="en">Read note →</span><span class="zh">閱讀筆記 →</span></span>
+                        </div>
+                    </a>
                 </div>
             </div>
+        </section>
 
-            <!-- Card 2: CFD -->
-            <div class="blog-card-wrap">
-                <div class="blog-card">
-                    <div class="blog-card-meta">
-                        <span class="blog-card-date">
-                            <span class="zh">即將發佈</span>
-                            <span class="en">Coming soon</span>
-                        </span>
-                    </div>
-                    <div class="blog-card-tags">
-                        <span class="blog-card-tag">#CFD</span>
-                        <span class="blog-card-tag">#流體力學</span>
-                    </div>
-                    <p class="blog-card-title">
-                        <span class="zh">CFD 模擬前你應該先問的五個問題</span>
-                        <span class="en">5 Questions Before You Run Any CFD Simulation</span>
-                    </p>
-                    <p class="blog-card-summary">
-                        <span class="zh">模擬結果跟現實差很多？通常是邊界條件設錯了。</span>
-                        <span class="en">Results don't match reality? It's probably your boundary conditions.</span>
-                    </p>
+        <!-- Coming soon -->
+        <section class="band">
+            <div class="wrap">
+                <div class="sec-head">
+                    <div class="sec-label"><span class="en">COMING SOON</span><span class="zh">即將發佈</span></div>
                 </div>
-                <div class="coming-soon-overlay">
-                    <span class="coming-soon-label">
-                        <span class="zh">即將推出</span>
-                        <span class="en">Coming Soon</span>
-                    </span>
-                </div>
+                <ul class="note-soon">
+                    <li><span class="note-soon-title"><span class="en">Why RS485 keeps failing you</span><span class="zh">RS485 通訊為什麼一直出問題</span></span><span class="case-tags"><span class="case-tag"><span class="en">Embedded</span><span class="zh">嵌入式系統</span></span><span class="case-tag"><span class="en">Hardware debug</span><span class="zh">硬體除錯</span></span></span></li>
+                    <li><span class="note-soon-title"><span class="en">5 questions before you run any CFD simulation</span><span class="zh">CFD 模擬前你應該先問的五個問題</span></span><span class="case-tags"><span class="case-tag"><span class="en">CFD</span><span class="zh">CFD</span></span><span class="case-tag"><span class="en">Fluids</span><span class="zh">流體力學</span></span></span></li>
+                    <li><span class="note-soon-title"><span class="en">From sketch to production: what DFM actually means</span><span class="zh">從草圖到可以量產：DFM 到底在看什麼</span></span><span class="case-tags"><span class="case-tag"><span class="en">Manufacturing</span><span class="zh">製造工藝</span></span><span class="case-tag"><span class="en">DFM</span><span class="zh">DFM</span></span></span></li>
+                </ul>
             </div>
-
-            <!-- Card 3: DFM -->
-            <div class="blog-card-wrap">
-                <div class="blog-card">
-                    <div class="blog-card-meta">
-                        <span class="blog-card-date">
-                            <span class="zh">即將發佈</span>
-                            <span class="en">Coming soon</span>
-                        </span>
-                    </div>
-                    <div class="blog-card-tags">
-                        <span class="blog-card-tag">#製造工藝</span>
-                        <span class="blog-card-tag">#DFM</span>
-                    </div>
-                    <p class="blog-card-title">
-                        <span class="zh">從草圖到可以量產：DFM 到底在看什麼</span>
-                        <span class="en">From Sketch to Production: What DFM Actually Means</span>
-                    </p>
-                    <p class="blog-card-summary">
-                        <span class="zh">設計師最常踩的坑，是在打樣通過之後才發現量產做不了。</span>
-                        <span class="en">The most common trap: a prototype that passes, but can't be manufactured at scale.</span>
-                    </p>
-                </div>
-                <div class="coming-soon-overlay">
-                    <span class="coming-soon-label">
-                        <span class="zh">即將推出</span>
-                        <span class="en">Coming Soon</span>
-                    </span>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- Footer Nav -->
-        <div class="blog-footer-nav fade-in-up delay-2">
-            <a href="index.html" class="lang-btn" style="text-decoration: none;">
-                <span class="en">Back to Home</span>
-                <span class="zh">返回首頁</span>
-            </a>
-        </div>
+        </section>
 
     </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">是睿科技<small>SOLVERIGHT</small></div>
+                    <p>
+                        <span class="en">Solveright Inc. Remote outsourced engineers for mechanical design, simulation and controls. Based in Taipei, serving all of Taiwan.</span>
+                        <span class="zh">是睿科技股份有限公司。遠端外包工程團隊：機構設計、分析模擬、電控韌體。台北，遠端服務全台。</span>
+                    </p>
+                </div>
+                <div>
+                    <h4><span class="en">SITE</span><span class="zh">網站</span></h4>
+                    <ul>
+                        <li><a href="services.html"><span class="en">Plans</span><span class="zh">合作方式</span></a></li>
+                        <li><a href="projects.html"><span class="en">Projects</span><span class="zh">作品</span></a></li>
+                        <li><a href="product.html"><span class="en">Product Development</span><span class="zh">產品開發（個人與新創）</span></a></li>
+                        <li><a href="blog.html"><span class="en">Notes</span><span class="zh">技術筆記</span></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4><span class="en">CONTACT</span><span class="zh">聯絡</span></h4>
+                    <ul>
+                        <li><a href="mailto:austinyoan@gmail.com">austinyoan@gmail.com</a></li>
+                        <li><a href="tel:+886961353313">+886 961-353-313</a></li>
+                        <li><a href="contact.html"><span class="en">LINE · Free assessment</span><span class="zh">LINE・免費需求評估</span></a></li>
+                    </ul>
+                </div>
+            </div>
+            <p>© Solveright Inc.</p>
+        </div>
+    </footer>
 
     <script>
         const langBtn = document.getElementById('lang-toggle-btn');
         const body = document.body;
-
         langBtn.addEventListener('click', () => {
             body.classList.toggle('chinese-mode');
             langBtn.textContent = body.classList.contains('chinese-mode') ? 'English' : '中文';
