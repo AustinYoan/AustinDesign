@@ -89,9 +89,14 @@
                             </tbody>
                         </table>
                     </div>
-                    <h2><span class="en">What the literature says</span><span class="zh">文獻怎麼說</span></h2>
+                    <h2><span class="en">References</span><span class="zh">參考文獻</span></h2>
                     <p><span class="en">The classic stress concentration formula for a rounded rectangular hole in tension (Pilkey, 2005) shows the same trend: the smaller the corner radius, the higher the concentration.</span><span class="zh">應力集中手冊中圓角矩形開口受拉的公式（Pilkey, 2005）呈現相同趨勢：圓角越小，應力集中越高。</span></p>
                     <p><span class="en">Model check: a circular hole gives Kt = 3.005 (theory 3.0). Against the formula, R3 is −0.8%, R5 0.0% and R7.5 +1.1%; refining the mesh changes the R0.5 result by about ±1%.</span><span class="zh">模型驗證：圓孔 Kt = 3.005（理論值 3.0）；與該公式比較，R3 差 −0.8%、R5 差 0.0%、R7.5 差 +1.1%；R0.5 網格加密後結果變化約 ±1%。</span></p>
+                    <div class="note-refs">
+                        <ol>
+                            <li>Pilkey, W. D. (2005). <em>Formulas for Stress, Strain, and Structural Matrices</em>, 2nd ed. John Wiley &amp; Sons. (Stress concentration factor for a rounded rectangular hole in tension.)</li>
+                        </ol>
+                    </div>
                     <h2><span class="en">Design takeaways</span><span class="zh">設計建議</span></h2>
                     <p><span class="en">A larger corner radius usually means changing one dimension on the drawing, yet the corner stress differs by a factor of two.</span><span class="zh">加大圓角通常只是改圖面上的一個尺寸，角落應力卻差了一倍。</span></p>
                     <p><span class="en">Specify a minimum corner radius for laser-cut and punched openings, and check cutout corners first on parts that see repeated loads.</span><span class="zh">雷射切割與沖壓開口在圖面標註最小圓角；承受反覆負載的零件，優先檢查開口角落。</span></p>
@@ -102,12 +107,6 @@
                             <li><span class="en">A true zero-radius corner is a singularity whose peak grows without limit as the mesh is refined, so R0.5 represents a near-sharp corner.</span><span class="zh">真正 0 半徑的尖角為奇異點，峰值隨網格加密無限增大，因此以 R0.5 代表近尖角。</span></li>
                             <li><span class="en">Quarter-symmetry model, plate 1200 × 1200 mm to approximate an infinite plate.</span><span class="zh">1/4 對稱模型，板尺寸 1200 × 1200 mm，近似無限大板。</span></li>
                         </ul>
-                    </div>
-                    <div class="note-refs">
-                        <h3><span class="en">References</span><span class="zh">參考文獻</span></h3>
-                        <ol>
-                            <li>Pilkey, W. D. (2005). <em>Formulas for Stress, Strain, and Structural Matrices</em>, 2nd ed. John Wiley &amp; Sons. (Stress concentration factor for a rounded rectangular hole in tension.)</li>
-                        </ol>
                     </div>
                 </article>
             </div>
